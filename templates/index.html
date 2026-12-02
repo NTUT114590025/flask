@@ -1,34 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
-    <style>
-        *{
-            margin: 0;
-            padding: 0;
-            background-color: black;
-        }
-        h1,h2,p,li{
-            color: white;
-            margin: 20px;
-        }
-    </style>
-</head>
-<body style="margin: 60px;">
-    <div style="display: flex; align-items: center;gap: 50px;">
-        <img src="https://ntut114590025.github.io/first_website/H126429165.png" style="border-radius: 80%;height: 150px;width: 120px;">
-        <h1>{{ name }}</h1>
-    </div>
-    <p>{{ description }}</p>
-
-    <h2>以下是我會的程式語言:</h2>
-    <ul style="padding: 0px 30px;">
-        {% for item in items %}
-            <li>{{ item }}</li>
-        {% endfor %}
-    </ul>
-    <p>{{ i }}</p>
-</body>
+<html>
+    <head>
+        <title>{{title}}</title>
+    </head>
+    <body style="text-align: center;">
+        <h2>{{lottery_type}}</h2>
+        <p>最新一期</p>
+        {% if error %}
+        <p>{{error}}</p>
+        {% endif %}
+        <div style="display: flex;justify-self: center;gap: 16px;">
+            {% for item in items %}
+            <div style="background-color: orange;border-radius: 100%;height: 30px;width: 30px;color: white;justify-content: center;align-items: center;display: flex;">
+                {{item}}
+            </div>
+            {% endfor %}
+            <div style="background-color: red;border-radius: 100%;height: 30px;width: 30px;color: white;justify-content: center;align-items: center;display: flex;">
+                {{special}}
+            </div>
+        </div>
+    </body>
 </html>
